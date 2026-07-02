@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_dark">
+
+    <com.example.bg_offline.engine.GameView
+        android:id="@+id/gameView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Pause overlay -->
+    <LinearLayout
+        android:id="@+id/pauseOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#CC0A140E"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="PAUSED"
+            android:textColor="@color/accent"
+            android:textSize="40sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="22dp" />
+
+        <Button
+            android:id="@+id/btnResume"
+            android:layout_width="240dp"
+            android:layout_height="54dp"
+            android:background="@drawable/bg_button"
+            android:text="RESUME"
+            android:textColor="#1A1A1A"
+            android:textStyle="bold"
+            android:textSize="18sp" />
+
+        <Button
+            android:id="@+id/btnRestartPause"
+            android:layout_width="240dp"
+            android:layout_height="50dp"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_button_outline"
+            android:text="RESTART"
+            android:textColor="#FFFFFF" />
+
+        <Button
+            android:id="@+id/btnMenuPause"
+            android:layout_width="240dp"
+            android:layout_height="50dp"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_button_outline"
+            android:text="MAIN MENU"
+            android:textColor="#FFFFFF" />
+    </LinearLayout>
+
+    <!-- Result (Victory / Game Over) overlay -->
+    <LinearLayout
+        android:id="@+id/resultOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#DD0A140E"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/resultTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="VICTORY"
+            android:textColor="@color/accent"
+            android:textSize="46sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="340dp"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_panel"
+            android:orientation="vertical"
+            android:padding="20dp"
+            android:layout_marginTop="16dp">
+
+            <TextView android:id="@+id/statKills" style="@style/StatRow" android:text="Kills: 0" />
+            <TextView android:id="@+id/statHeadshots" style="@style/StatRow" android:text="Headshots: 0" />
+            <TextView android:id="@+id/statAccuracy" style="@style/StatRow" android:text="Accuracy: 0%" />
+            <TextView android:id="@+id/statSurvival" style="@style/StatRow" android:text="Survival: 0:00" />
+            <TextView android:id="@+id/statScore" style="@style/StatRow"
+                android:text="Score: 0" android:textColor="@color/accent" android:textStyle="bold" />
+            <TextView android:id="@+id/statRecord"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="NEW HIGH SCORE!"
+                android:textColor="#FFD24A"
+                android:textStyle="bold"
+                android:gravity="center"
+                android:textSize="16sp"
+                android:layout_marginTop="6dp"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="340dp"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="16dp">
+
+            <Button
+                android:id="@+id/btnRestart"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="54dp"
+                android:background="@drawable/bg_button"
+                android:text="RESTART"
+                android:textColor="#1A1A1A"
+                android:textStyle="bold" />
+
+            <View android:layout_width="12dp" android:layout_height="1dp" />
+
+            <Button
+                android:id="@+id/btnMenu"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="54dp"
+                android:background="@drawable/bg_button_outline"
+                android:text="MENU"
+                android:textColor="#FFFFFF" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>
